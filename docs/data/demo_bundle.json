@@ -1,0 +1,304 @@
+{
+  "stats": {
+    "document_count": 6,
+    "chunk_count": 18,
+    "vocabulary_size": 606,
+    "chunk_size_words": 90,
+    "chunk_overlap_words": 20,
+    "rrf_k": 60,
+    "default_provider": "extractive"
+  },
+  "documents": [
+    {
+      "doc_id": "api_design_guidelines",
+      "title": "API Design Guidelines",
+      "tags": [
+        "handbook"
+      ],
+      "chunk_count": 3,
+      "word_count": 155
+    },
+    {
+      "doc_id": "data_privacy_policy",
+      "title": "Data Privacy and Retention Policy",
+      "tags": [
+        "handbook"
+      ],
+      "chunk_count": 3,
+      "word_count": 151
+    },
+    {
+      "doc_id": "deployment_runbook",
+      "title": "Production Deployment Runbook",
+      "tags": [
+        "handbook"
+      ],
+      "chunk_count": 3,
+      "word_count": 146
+    },
+    {
+      "doc_id": "incident_response",
+      "title": "Incident Response Playbook",
+      "tags": [
+        "handbook"
+      ],
+      "chunk_count": 3,
+      "word_count": 183
+    },
+    {
+      "doc_id": "onboarding_guide",
+      "title": "Engineering Onboarding Guide",
+      "tags": [
+        "handbook"
+      ],
+      "chunk_count": 3,
+      "word_count": 157
+    },
+    {
+      "doc_id": "sla_and_observability",
+      "title": "SLA and Observability Standards",
+      "tags": [
+        "handbook"
+      ],
+      "chunk_count": 3,
+      "word_count": 146
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "api_design_guidelines::c001",
+      "doc_id": "api_design_guidelines",
+      "doc_title": "API Design Guidelines",
+      "section": "Versioning and Endpoints",
+      "text": "All public REST endpoints must be prefixed with a major version such as /v1/ or /v2/. Resource paths use lowercase plural nouns separated by hyphens, for example /v1/webhook-subscriptions. Breaking changes such as removing a field, renaming a JSON property, or altering status codes require a new major version with a minimum 90-day deprecation notice in response headers.",
+      "word_count": 57,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "api_design_guidelines::c002",
+      "doc_id": "api_design_guidelines",
+      "doc_title": "API Design Guidelines",
+      "section": "Idempotency and Pagination",
+      "text": "Mutating endpoints that create financial records, trigger notifications, or enqueue background jobs must support the Idempotency-Key HTTP header. Repeated requests with the same key inside a 24-hour window return the cached response without executing side effects twice. Collection endpoints use cursor-based pagination with default limit 25 and maximum limit 100, returning next_cursor when additional pages exist.",
+      "word_count": 56,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "api_design_guidelines::c003",
+      "doc_id": "api_design_guidelines",
+      "doc_title": "API Design Guidelines",
+      "section": "Error Contract and Rate Limits",
+      "text": "Error responses return JSON containing code, message, request_id, and optional details. Clients exceeding their tier rate limit receive HTTP 429 Too Many Requests along with Retry-After and X-RateLimit-Remaining headers. Avoid returning stack traces or internal SQL errors in any external API response.",
+      "word_count": 42,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "data_privacy_policy::c001",
+      "doc_id": "data_privacy_policy",
+      "doc_title": "Data Privacy and Retention Policy",
+      "section": "Personally Identifiable Information Handling",
+      "text": "Customer emails, phone numbers, billing addresses, and IP addresses are classified as sensitive PII. Production PII must never be copied to local developer laptops, test fixtures, or public pull requests. All data at rest uses AES-256 encryption and all network traffic uses TLS 1.3. Access to production databases requires least-privilege IAM roles and time-bound approval.",
+      "word_count": 55,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "data_privacy_policy::c002",
+      "doc_id": "data_privacy_policy",
+      "doc_title": "Data Privacy and Retention Policy",
+      "section": "Retention Schedules",
+      "text": "Raw application access logs are retained for 30 days in hot storage and 180 days in encrypted cold archive. Audit logs covering authentication, billing mutations, and permission changes are retained for 7 years to satisfy compliance reviews. Soft-deleted user accounts are permanently purged 30 days after deletion request confirmation unless placed on legal hold.",
+      "word_count": 54,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "data_privacy_policy::c003",
+      "doc_id": "data_privacy_policy",
+      "doc_title": "Data Privacy and Retention Policy",
+      "section": "Data Subject Requests",
+      "text": "Deletion and export requests under GDPR or DPDP regulations must be acknowledged within 48 hours and fulfilled within 30 calendar days. Automated deletion jobs cascade across primary databases, analytics warehouses, and vector search indexes, recording a cryptographic completion receipt for compliance audits.",
+      "word_count": 42,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "deployment_runbook::c001",
+      "doc_id": "deployment_runbook",
+      "doc_title": "Production Deployment Runbook",
+      "section": "Pre-Release Checklist",
+      "text": "Before merging a release candidate to main, all continuous integration checks must pass, including unit tests, integration tests, container vulnerability scans, and database migration dry runs. Schema migrations must follow the expand-and-contract pattern so that application rollbacks remain backwards compatible. Feature flags protect high-risk user-facing changes until canary validation succeeds.",
+      "word_count": 50,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "deployment_runbook::c002",
+      "doc_id": "deployment_runbook",
+      "doc_title": "Production Deployment Runbook",
+      "section": "Canary Rollout Strategy",
+      "text": "Production deployments follow a progressive canary rollout: 5 percent of traffic for 10 minutes, 25 percent for 15 minutes, and 100 percent once health metrics stay green. Automated rollback triggers immediately if HTTP 5xx error rates exceed 1 percent, p99 latency exceeds 800 milliseconds, or pod crash loops occur twice within five minutes.",
+      "word_count": 53,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "deployment_runbook::c003",
+      "doc_id": "deployment_runbook",
+      "doc_title": "Production Deployment Runbook",
+      "section": "Rollback Procedure",
+      "text": "When a deployment degrades service, trigger rollback from the release dashboard or run the revert workflow targeting the previous immutable container digest. Never force-push hotfixes directly to production branches. Confirm queue lag and database connection pool saturation normalize before marking the rollout closed.",
+      "word_count": 43,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "incident_response::c001",
+      "doc_id": "incident_response",
+      "doc_title": "Incident Response Playbook",
+      "section": "Severity Levels",
+      "text": "Severity 1 (SEV-1) covers full production outages, payment pipeline failures, or confirmed security breaches affecting more than 25 percent of active customers. SEV-1 incidents require paging the on-call lead within 5 minutes and opening a dedicated incident bridge immediately. Severity 2 (SEV-2) covers degraded performance, elevated error rates above 2 percent, or partial regional outages with an available workaround. Severity 3 (SEV-3) covers minor bugs or non-blocking UI regressions scheduled for normal triage within one business day.",
+      "word_count": 77,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "incident_response::c002",
+      "doc_id": "incident_response",
+      "doc_title": "Incident Response Playbook",
+      "section": "Escalation and Communication",
+      "text": "The Incident Commander coordinates containment, assigns an operations lead and a communications lead, and posts status updates every 15 minutes during SEV-1 events. Customer-facing status page updates must be reviewed by support or engineering leadership before publishing. Post-incident notifications to enterprise customers must include root cause summary, impact window, and remediation timeline within 24 hours.",
+      "word_count": 55,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "incident_response::c003",
+      "doc_id": "incident_response",
+      "doc_title": "Incident Response Playbook",
+      "section": "Postmortem Requirements",
+      "text": "Every SEV-1 and SEV-2 incident requires a blameless postmortem published within 48 hours of resolution. Each postmortem documents the detection timeline, root cause, contributing factors, what worked well, and concrete corrective action items with an owner and due date. Action items marked P0 must be completed before closing the incident ticket.",
+      "word_count": 51,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "onboarding_guide::c001",
+      "doc_id": "onboarding_guide",
+      "doc_title": "Engineering Onboarding Guide",
+      "section": "Week One Setup",
+      "text": "New engineers complete SSO activation, hardware security key enrollment, and repository access requests on day one. Local environments run through reproducible Docker Compose profiles with seeded synthetic datasets. Every new hire ships one low-risk documentation or bug-fix pull request before the end of week one to verify CI workflows and code review conventions.",
+      "word_count": 53,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "onboarding_guide::c002",
+      "doc_id": "onboarding_guide",
+      "doc_title": "Engineering Onboarding Guide",
+      "section": "Code Review Standards",
+      "text": "Pull requests should stay under 400 lines of changed code whenever possible, link a tracking issue, and explain trade-offs clearly in the description. At least one peer approval is required before merging, and critical paths such as billing, authentication, or migrations require two approvals including a code owner. Automated linters and formatting checks run prior to human review.",
+      "word_count": 58,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "onboarding_guide::c003",
+      "doc_id": "onboarding_guide",
+      "doc_title": "Engineering Onboarding Guide",
+      "section": "Mentorship and First 30 Days",
+      "text": "Each engineer is paired with an onboarding buddy for daily check-ins during the first two weeks. By day 30, new hires shadow an on-call rotation, present a brief architecture walkthrough of their team service, and own one scoped end-to-end feature from technical spec to canary launch.",
+      "word_count": 46,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "sla_and_observability::c001",
+      "doc_id": "sla_and_observability",
+      "doc_title": "SLA and Observability Standards",
+      "section": "Service Level Objectives",
+      "text": "Core read APIs target 99.95 percent monthly availability with p95 latency under 250 milliseconds and p99 latency under 600 milliseconds. Asynchronous job processing pipelines guarantee at-least-once delivery with 99.9 percent of jobs completing within 60 seconds of enqueue time. Error budgets reset monthly; exhausting more than 50 percent in two weeks pauses non-critical feature launches in favor of reliability work.",
+      "word_count": 60,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "sla_and_observability::c002",
+      "doc_id": "sla_and_observability",
+      "doc_title": "SLA and Observability Standards",
+      "section": "Logging and Distributed Tracing",
+      "text": "Services emit structured JSON logs containing timestamp, severity, service_name, request_id, and trace_id. Every inbound HTTP request propagates OpenTelemetry trace context across downstream RPCs and background queues. High-cardinality fields such as user emails or raw SQL payloads must not be used as Prometheus metric labels.",
+      "word_count": 44,
+      "tags": [
+        "handbook"
+      ]
+    },
+    {
+      "chunk_id": "sla_and_observability::c003",
+      "doc_id": "sla_and_observability",
+      "doc_title": "SLA and Observability Standards",
+      "section": "Alerting Hygiene",
+      "text": "Alerts must be actionable and linked directly to a runbook section. Page on-call engineers only for customer-impacting symptom alerts such as burn-rate spikes or elevated 5xx rates, while routing resource saturation warnings like 75 percent disk usage to Slack during business hours.",
+      "word_count": 42,
+      "tags": [
+        "handbook"
+      ]
+    }
+  ],
+  "benchmarks": [
+    {
+      "mode": "bm25",
+      "recall_at_1": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "avg_keyword_coverage": 1.0,
+      "avg_latency_ms": 0.192,
+      "total_queries": 12
+    },
+    {
+      "mode": "vector",
+      "recall_at_1": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "avg_keyword_coverage": 1.0,
+      "avg_latency_ms": 0.166,
+      "total_queries": 12
+    },
+    {
+      "mode": "hybrid",
+      "recall_at_1": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "avg_keyword_coverage": 1.0,
+      "avg_latency_ms": 0.172,
+      "total_queries": 12
+    }
+  ],
+  "sample_questions": [
+    "How quickly must we page the on-call lead for a SEV-1 incident?",
+    "Within how many hours should a blameless postmortem be published?",
+    "What HTTP header prevents duplicate execution on mutating endpoints?",
+    "What deprecation notice period is required before breaking API changes?",
+    "What are the traffic stages and thresholds for a canary rollout?",
+    "What triggers an automated rollback during deployment?"
+  ]
+}

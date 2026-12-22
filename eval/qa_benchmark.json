@@ -1,0 +1,62 @@
+[
+  {
+    "question": "How quickly must we page the on-call lead for a SEV-1 incident?",
+    "expected_doc_id": "incident_response",
+    "expected_keywords": ["5 minutes", "on-call", "sev-1"]
+  },
+  {
+    "question": "Within how many hours should a blameless postmortem be published?",
+    "expected_doc_id": "incident_response",
+    "expected_keywords": ["48 hours", "postmortem"]
+  },
+  {
+    "question": "What HTTP header prevents duplicate execution on mutating endpoints?",
+    "expected_doc_id": "api_design_guidelines",
+    "expected_keywords": ["idempotency-key", "24-hour"]
+  },
+  {
+    "question": "What deprecation notice period is required before breaking API changes?",
+    "expected_doc_id": "api_design_guidelines",
+    "expected_keywords": ["90-day", "major version"]
+  },
+  {
+    "question": "What are the traffic stages and thresholds for a canary rollout?",
+    "expected_doc_id": "deployment_runbook",
+    "expected_keywords": ["5 percent", "25 percent", "100 percent"]
+  },
+  {
+    "question": "What triggers an automated rollback during deployment?",
+    "expected_doc_id": "deployment_runbook",
+    "expected_keywords": ["1 percent", "800 milliseconds", "rollback"]
+  },
+  {
+    "question": "How long are audit logs retained compared to raw access logs?",
+    "expected_doc_id": "data_privacy_policy",
+    "expected_keywords": ["7 years", "30 days", "180 days"]
+  },
+  {
+    "question": "What is the fulfillment deadline for GDPR and DPDP deletion requests?",
+    "expected_doc_id": "data_privacy_policy",
+    "expected_keywords": ["48 hours", "30 calendar days"]
+  },
+  {
+    "question": "How many approvals are required for billing or authentication pull requests?",
+    "expected_doc_id": "onboarding_guide",
+    "expected_keywords": ["two approvals", "code owner"]
+  },
+  {
+    "question": "What should a new engineer complete by day 30 of onboarding?",
+    "expected_doc_id": "onboarding_guide",
+    "expected_keywords": ["on-call", "architecture", "feature"]
+  },
+  {
+    "question": "What are the availability and p95 latency SLO targets for core read APIs?",
+    "expected_doc_id": "sla_and_observability",
+    "expected_keywords": ["99.95", "250 milliseconds"]
+  },
+  {
+    "question": "Which fields must appear in structured JSON application logs?",
+    "expected_doc_id": "sla_and_observability",
+    "expected_keywords": ["trace_id", "request_id", "severity"]
+  }
+]
